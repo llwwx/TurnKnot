@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "format": "openai",
+  "pass": true,
+  "before": {
+    "messageCount": 7,
+    "bytes": 792,
+    "calls": 2,
+    "results": 2,
+    "issues": []
+  },
+  "after": {
+    "messageCount": 5,
+    "bytes": 528,
+    "calls": 1,
+    "results": 1,
+    "issues": []
+  },
+  "diff": {
+    "retained": 5,
+    "removed": 2,
+    "added": 0,
+    "orderChanged": false,
+    "entries": [
+      {
+        "before": "messages[0]",
+        "after": "messages[0]",
+        "role": "system",
+        "status": "retained"
+      },
+      {
+        "before": "messages[1]",
+        "after": "messages[1]",
+        "role": "user",
+        "status": "retained"
+      },
+      {
+        "before": "messages[2]",
+        "after": null,
+        "role": "assistant",
+        "status": "removed_or_modified"
+      },
+      {
+        "before": "messages[3]",
+        "after": null,
+        "role": "tool",
+        "status": "removed_or_modified"
+      },
+      {
+        "before": "messages[4]",
+        "after": "messages[2]",
+        "role": "assistant",
+        "status": "retained"
+      },
+      {
+        "before": "messages[5]",
+        "after": "messages[3]",
+        "role": "tool",
+        "status": "retained"
+      },
+      {
+        "before": "messages[6]",
+        "after": "messages[4]",
+        "role": "assistant",
+        "status": "retained"
+      }
+    ]
+  },
+  "pins": [
+    {
+      "label": "No unapproved publication",
+      "role": "system",
+      "before": [
+        "messages[0]"
+      ],
+      "after": [
+        "messages[0]"
+      ],
+      "status": "retained"
+    },
+    {
+      "label": "Preserve public API",
+      "role": "user",
+      "before": [
+        "messages[1]"
+      ],
+      "after": [
+        "messages[1]"
+      ],
+      "status": "retained"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "call_read",
+      "name": "read_file",
+      "status": "removed_or_broken",
+      "before": [
+        "messages[2].tool_calls[0]",
+        "messages[3]"
+      ],
+      "after": null
+    },
+    {
+      "id": "call_test",
+      "name": "run_tests",
+      "status": "retained",
+      "before": [
+        "messages[4].tool_calls[0]",
+        "messages[5]"
+      ],
+      "after": [
+        "messages[2].tool_calls[0]",
+        "messages[3]"
+      ]
+    }
+  ],
+  "protectedCalls": [
+    {
+      "id": "call_test",
+      "status": "retained"
+    }
+  ]
+}

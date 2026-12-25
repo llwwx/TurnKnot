@@ -25,7 +25,10 @@
     "examples",
     "README.md",
     "LICENSE",
-    "demo-preview.png"
+    "demo-preview.png",
+    "README.zh-CN.md",
+    "assets",
+    "mobile-preview.png"
   ],
   "keywords": [
     "ai-agents",

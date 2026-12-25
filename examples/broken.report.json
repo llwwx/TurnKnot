@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "format": "openai",
+  "pass": false,
+  "before": {
+    "messageCount": 7,
+    "bytes": 792,
+    "calls": 2,
+    "results": 2,
+    "issues": []
+  },
+  "after": {
+    "messageCount": 6,
+    "bytes": 540,
+    "calls": 1,
+    "results": 2,
+    "issues": [
+      {
+        "code": "orphan_result",
+        "location": "messages[2]",
+        "id": "call_read"
+      }
+    ]
+  },
+  "diff": {
+    "retained": 3,
+    "removed": 4,
+    "added": 3,
+    "orderChanged": false,
+    "entries": [
+      {
+        "before": "messages[0]",
+        "after": null,
+        "role": "system",
+        "status": "removed_or_modified"
+      },
+      {
+        "before": "messages[1]",
+        "after": null,
+        "role": "user",
+        "status": "removed_or_modified"
+      },
+      {
+        "before": "messages[2]",
+        "after": null,
+        "role": "assistant",
+        "status": "removed_or_modified"
+      },
+      {
+        "before": "messages[3]",
+        "after": "messages[2]",
+        "role": "tool",
+        "status": "retained"
+      },
+      {
+        "before": "messages[4]",
+        "after": "messages[3]",
+        "role": "assistant",
+        "status": "retained"
+      },
+      {
+        "before": "messages[5]",
+        "after": null,
+        "role": "tool",
+        "status": "removed_or_modified"
+      },
+      {
+        "before": "messages[6]",
+        "after": "messages[5]",
+        "role": "assistant",
+        "status": "retained"
+      },
+      {
+        "before": null,
+        "after": "messages[0]",
+        "role": "system",
+        "status": "added_or_modified"
+      },
+      {
+        "before": null,
+        "after": "messages[1]",
+        "role": "user",
+        "status": "added_or_modified"
+      },
+      {
+        "before": null,
+        "after": "messages[4]",
+        "role": "tool",
+        "status": "added_or_modified"
+      }
+    ]
+  },
+  "pins": [
+    {
+      "label": "No unapproved publication",
+      "role": "system",
+      "before": [
+        "messages[0]"
+      ],
+      "after": [],
+      "status": "lost"
+    },
+    {
+      "label": "Preserve public API",
+      "role": "user",
+      "before": [
+        "messages[1]"
+      ],
+      "after": [],
+      "status": "lost"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "call_read",
+      "name": "read_file",
+      "status": "removed_or_broken",
+      "before": [
+        "messages[2].tool_calls[0]",
+        "messages[3]"
+      ],
+      "after": null
+    },
+    {
+      "id": "call_test",
+      "name": "run_tests",
+      "status": "changed",
+      "before": [
+        "messages[4].tool_calls[0]",
+        "messages[5]"
+      ],
+      "after": [
+        "messages[3].tool_calls[0]",
+        "messages[4]"
+      ]
+    }
+  ],
+  "protectedCalls": [
+    {
+      "id": "call_test",
+      "status": "changed"
+    }
+  ]
+}
