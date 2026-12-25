@@ -1,0 +1,37 @@
+{
+  "name": "turnknot",
+  "version": "0.1.0",
+  "description": "Offline pre/post context compaction regression audit for AI agents",
+  "license": "0BSD",
+  "type": "commonjs",
+  "main": "core.js",
+  "bin": {
+    "turnknot": "bin/turnknot.cjs"
+  },
+  "scripts": {
+    "test": "node --test tests/core.test.cjs",
+    "demo": "node bin/turnknot.cjs examples/broken.json"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "core.js",
+    "bin",
+    "index.html",
+    "style.css",
+    "app.js",
+    "demo.js",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "demo-preview.png"
+  ],
+  "keywords": [
+    "ai-agents",
+    "context-engineering",
+    "agent-harness",
+    "regression-testing",
+    "llm"
+  ]
+}
