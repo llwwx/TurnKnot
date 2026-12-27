@@ -18,7 +18,4 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
-      - run: npm pack
-      - run: npm install --prefix .release-check ./turnknot-0.1.0.tgz --ignore-scripts --no-audit --no-fund
-      - run: node .release-check/node_modules/turnknot/bin/turnknot.cjs examples/safe.json
-      - run: node -e "const r=require('node:child_process').spawnSync(process.execPath,['.release-check/node_modules/turnknot/bin/turnknot.cjs','examples/broken.json']);if(r.status!==1)process.exit(1)"
+      - run: npm run check:release

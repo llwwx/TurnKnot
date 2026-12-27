@@ -98,14 +98,11 @@ if (!report.pass) process.exitCode = 1;
 
 ## 开发验证
 
-[CI](.github/workflows/ci.yml) 在 Linux、Windows 与 macOS 上使用 Node.js 22 和 24 运行 [Node 测试](tests/core.test.cjs)，并安装本地包、检查通过与失败两条命令行路径。在干净的检出目录运行以下命令。
+[CI](.github/workflows/ci.yml) 在 Linux、Windows 与 macOS 上使用 Node.js 22 和 24 运行 [Node 测试](tests/core.test.cjs)，并打包项目，在检出目录之外的临时目录离线安装 tarball，通过 npm 生成的命令验证通过、失败、帮助与文件缺失四种情况。在干净的检出目录运行以下命令。
 
 ```sh
 npm test
-npm pack
-npm install --prefix .release-check ./turnknot-0.1.0.tgz --ignore-scripts --no-audit --no-fund
-node .release-check/node_modules/turnknot/bin/turnknot.cjs examples/safe.json
-node -e "const r=require('node:child_process').spawnSync(process.execPath,['.release-check/node_modules/turnknot/bin/turnknot.cjs','examples/broken.json']);if(r.status!==1)process.exit(1)"
+npm run check:release
 ```
 
 可选的[浏览器冒烟测试](tests/browser_smoke.py) 需要 Playwright 和 Chromium，运行 `python tests/browser_smoke.py`。若用已安装的 Chromium，可设置 `TURNKNOT_BROWSER` 指定可执行文件。脚本会更新两份截图。

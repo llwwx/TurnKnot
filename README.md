@@ -98,14 +98,11 @@ Related tools · [agent-transcript](https://github.com/A5omics/agent-transcript)
 
 ## Development
 
-[CI](.github/workflows/ci.yml) runs [Node tests](tests/core.test.cjs) on Linux, Windows and macOS with Node.js 22 and 24. It installs a local package and checks the passing and failing CLI paths. Run these commands in a fresh checkout.
+[CI](.github/workflows/ci.yml) runs [Node tests](tests/core.test.cjs) on Linux, Windows and macOS with Node.js 22 and 24. It packs the project, installs the tarball offline in a temporary directory outside the checkout, and checks the npm-generated CLI against the passing, failing, help and missing-file cases. Run these commands in a fresh checkout.
 
 ```sh
 npm test
-npm pack
-npm install --prefix .release-check ./turnknot-0.1.0.tgz --ignore-scripts --no-audit --no-fund
-node .release-check/node_modules/turnknot/bin/turnknot.cjs examples/safe.json
-node -e "const r=require('node:child_process').spawnSync(process.execPath,['.release-check/node_modules/turnknot/bin/turnknot.cjs','examples/broken.json']);if(r.status!==1)process.exit(1)"
+npm run check:release
 ```
 
 For an optional [browser smoke test](tests/browser_smoke.py), run `python tests/browser_smoke.py` with Playwright and Chromium. Set `TURNKNOT_BROWSER` to use an installed Chromium executable. The script refreshes both screenshot files.
