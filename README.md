@@ -12,9 +12,9 @@
 
 The verdict checks declared text and tool evidence. It cannot predict model behavior.
 
-**Earlier interface** · [Download demo · 33.7 s · 1080p · 3.6 MB](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.mp4) · [Bilingual captions](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.vtt) · [Actual export `turnknot-findings.json`](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turnknot-findings.json) · [Release](https://github.com/llwwx/TurnKnot/releases/tag/demo-20261230)
+[Download demo · 33.7 s · 1080p · 3.7 MB](https://github.com/llwwx/TurnKnot/releases/download/showcase-20261230/turn-knot-demo.mp4) · [Bilingual captions](https://github.com/llwwx/TurnKnot/releases/download/showcase-20261230/turn-knot-demo.vtt) · [Actual export `turnknot-findings.json`](https://github.com/llwwx/TurnKnot/releases/download/showcase-20261230/turnknot-findings.json) · [Release](https://github.com/llwwx/TurnKnot/releases/tag/showcase-20261230)
 
-<a href="https://github.com/llwwx/TurnKnot/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="Which tool results survived compaction?" width="880"></a>
+<a href="https://github.com/llwwx/TurnKnot/releases/tag/showcase-20261230"><img src="assets/preview.webp" alt="Which tool results survived compaction?" width="100%"></a>
 
 Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
 

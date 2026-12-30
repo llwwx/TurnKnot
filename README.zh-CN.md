@@ -12,9 +12,9 @@
 
 判定依据为指定文字和工具证据，不能据此推断模型行为。
 
-**上一版界面演示** · [下载演示视频 · 33.7 秒 · 1080p · 3.6 MB](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.mp4) · [双语字幕](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.vtt) · [实测导出 `turnknot-findings.json`](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turnknot-findings.json) · [发布页](https://github.com/llwwx/TurnKnot/releases/tag/demo-20261230)
+[下载演示视频 · 33.7 秒 · 1080p · 3.7 MB](https://github.com/llwwx/TurnKnot/releases/download/showcase-20261230/turn-knot-demo.mp4) · [双语字幕](https://github.com/llwwx/TurnKnot/releases/download/showcase-20261230/turn-knot-demo.vtt) · [实测导出 `turnknot-findings.json`](https://github.com/llwwx/TurnKnot/releases/download/showcase-20261230/turnknot-findings.json) · [发布页](https://github.com/llwwx/TurnKnot/releases/tag/showcase-20261230)
 
-<a href="https://github.com/llwwx/TurnKnot/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="压缩对话后，哪些工具证据还在？" width="880"></a>
+<a href="https://github.com/llwwx/TurnKnot/releases/tag/showcase-20261230"><img src="assets/preview.webp" alt="压缩对话后，哪些工具证据还在？" width="100%"></a>
 
 解压仓库后，双击 [assets/watch.html](assets/watch.html) 可按章节播放，也可选取已下载的 MP4 离线观看。
 
