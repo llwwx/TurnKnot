@@ -16,6 +16,12 @@
 
 The verdict checks declared text and tool evidence. It cannot predict model behavior.
 
+[Download demo · 33.7 s · 1080p · 3.6 MB](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.mp4) · [Bilingual captions](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.vtt) · [Actual export `turnknot-findings.json`](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turnknot-findings.json) · [Release](https://github.com/llwwx/TurnKnot/releases/tag/demo-20261230)
+
+<a href="https://github.com/llwwx/TurnKnot/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="Which tool results survived compaction?" width="880"></a>
+
+Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
+
 ## Why it helps
 
 Both examples shrink a seven-message history. One keeps the evidence needed for the next turn. The other turns a failing test into a vague summary.
