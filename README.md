@@ -1,14 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="TurnKnot · Check what survived conversation compaction." width="730">
-
-**Check what survived conversation compaction.**
-
-<img src="assets/badges.svg" alt="Node.js 18+ · 0BSD">
+<img src="assets/banner.svg" width="100%" alt="TurnKnot · What survived the shorter history?">
 
 **English** · [简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/llwwx/TurnKnot/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/TurnKnot/actions/workflows/ci.yml) · [Issues](https://github.com/llwwx/TurnKnot/issues)
 
-[Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
+**Audit a compacted chat transcript offline. Trace changed tool results, orphaned calls and missing instructions back to the original turns.**
 
 </div>
 
@@ -16,11 +12,17 @@
 
 The verdict checks declared text and tool evidence. It cannot predict model behavior.
 
-[Download demo · 33.7 s · 1080p · 3.6 MB](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.mp4) · [Bilingual captions](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.vtt) · [Actual export `turnknot-findings.json`](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turnknot-findings.json) · [Release](https://github.com/llwwx/TurnKnot/releases/tag/demo-20261230)
+**Earlier interface** · [Download demo · 33.7 s · 1080p · 3.6 MB](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.mp4) · [Bilingual captions](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.vtt) · [Actual export `turnknot-findings.json`](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turnknot-findings.json) · [Release](https://github.com/llwwx/TurnKnot/releases/tag/demo-20261230)
 
 <a href="https://github.com/llwwx/TurnKnot/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="Which tool results survived compaction?" width="880"></a>
 
 Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
+
+<div align="center">
+
+[Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
+
+</div>
 
 ## Why it helps
 
@@ -117,6 +119,8 @@ Protocol references · [OpenAI](https://developers.openai.com/api/docs/guides/fu
 Related tools · [agent-transcript](https://github.com/A5omics/agent-transcript) · [agent-trace-clinic](https://github.com/cloudlabworks/agent-trace-clinic) · [ccglass](https://github.com/jianshuo/ccglass)
 
 ## Development
+
+<img src="assets/badges.svg" alt="Node.js 18+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) runs [Node tests](tests/core.test.cjs) on Linux, Windows and macOS with Node.js 22 and 24. It packs the project, installs the tarball offline in a temporary directory outside the checkout, and checks the npm-generated CLI against the passing, failing, all-pairs, help and missing-file cases. Run these commands in a fresh checkout.
 

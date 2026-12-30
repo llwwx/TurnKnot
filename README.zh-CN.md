@@ -1,14 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="TurnKnot · 检查对话压缩后保留了哪些指令和证据。" width="730">
-
-**检查对话压缩后保留了哪些指令和证据。**
-
-<img src="assets/badges.zh-CN.svg" alt="Node.js 18+ · 0BSD">
+<img src="assets/banner.zh-CN.svg" width="100%" alt="TurnKnot · 历史缩短后，哪些证据还在？">
 
 [English](README.md) · **简体中文** · [下载 ZIP](https://github.com/llwwx/TurnKnot/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/TurnKnot/actions/workflows/ci.yml) · [反馈问题](https://github.com/llwwx/TurnKnot/issues)
 
-[使用场景](#使用场景) · [快速开始](#快速开始) · [工作原理](#工作原理) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
+**离线检查压缩前后的对话，追溯变动的工具结果、失配的调用和遗失的指令。**
 
 </div>
 
@@ -16,11 +12,17 @@
 
 判定依据为指定文字和工具证据，不能据此推断模型行为。
 
-[下载演示视频 · 33.7 秒 · 1080p · 3.6 MB](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.mp4) · [双语字幕](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.vtt) · [实测导出 `turnknot-findings.json`](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turnknot-findings.json) · [发布页](https://github.com/llwwx/TurnKnot/releases/tag/demo-20261230)
+**上一版界面演示** · [下载演示视频 · 33.7 秒 · 1080p · 3.6 MB](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.mp4) · [双语字幕](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turn-knot-demo.vtt) · [实测导出 `turnknot-findings.json`](https://github.com/llwwx/TurnKnot/releases/download/demo-20261230/turnknot-findings.json) · [发布页](https://github.com/llwwx/TurnKnot/releases/tag/demo-20261230)
 
 <a href="https://github.com/llwwx/TurnKnot/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="压缩对话后，哪些工具证据还在？" width="880"></a>
 
 解压仓库后，双击 [assets/watch.html](assets/watch.html) 可按章节播放，也可选取已下载的 MP4 离线观看。
+
+<div align="center">
+
+[使用场景](#使用场景) · [快速开始](#快速开始) · [工作原理](#工作原理) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
+
+</div>
 
 ## 使用场景
 
@@ -117,6 +119,8 @@ node bin/turnknot.cjs --protect-all examples/safe.json
 相关工具 · [agent-transcript](https://github.com/A5omics/agent-transcript) · [agent-trace-clinic](https://github.com/cloudlabworks/agent-trace-clinic) · [ccglass](https://github.com/jianshuo/ccglass)
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Node.js 18+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) 在 Linux、Windows 与 macOS 上使用 Node.js 22 和 24 运行 [Node 测试](tests/core.test.cjs)，并打包项目，在检出目录之外的临时目录离线安装 tarball，通过 npm 生成的命令验证通过、失败、全部保护、帮助与文件缺失五种情况。在干净的检出目录运行以下命令。
 

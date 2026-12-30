@@ -1,36 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title" lang="en">
-<title id="title">TurnKnot · Check what survived conversation compaction.</title>
-<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
-<rect x="0" y="0" width="960" height="280" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
-<path d="M555 0L429 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<path d="M587 0L461 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<path d="M619 0L493 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<path d="M651 0L525 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<path d="M683 0L557 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<path d="M715 0L589 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<path d="M747 0L621 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<path d="M779 0L653 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<path d="M811 0L685 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<path d="M843 0L717 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<path d="M875 0L749 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<path d="M907 0L781 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<path d="M939 0L813 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<path d="M971 0L845 280" stroke="#84e3c813" stroke-width="1" stroke-dasharray="none"/>
-<rect x="38" y="40" width="25" height="5" rx="2" fill="#84e3c8" stroke="none" opacity="1"/>
-<text x="76" y="48" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="700" letter-spacing="1.35" fill="#84e3c8">AGENT REGRESSION TESTS</text>
-<text x="36" y="120" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="50.00" font-weight="700" letter-spacing="-1.4" fill="#f6f9ff">TurnKnot</text>
-<text x="39" y="166" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.99" font-weight="400" letter-spacing="0" fill="#c2d2e4">Check what survived conversation compaction.</text>
-<rect x="40" y="205" width="110" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="95" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">Role pins</text>
-<rect x="161" y="205" width="119" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="220.5" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">Tool pairs</text>
-<rect x="291" y="205" width="129" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="355.5" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">JSON report</text>
-<rect x="604" y="33" width="320" height="213" rx="14" fill="#0a1727" stroke="#36536e" opacity="1"/>
-<circle cx="632" cy="62" r="5" fill="#84e3c8"/>
-<text x="648" y="67" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="1" fill="#9db3ce">LOCAL RUN</text>
-<text x="627" y="136" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="49.00" font-weight="700" letter-spacing="0" fill="#84e3c8">2</text>
-<text x="629" y="168" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">Lost pins · broken.json</text>
-<path d="M629 187L898 187" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="630" y="220" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="15.00" font-weight="400" letter-spacing="0" fill="#9db3ce">examples/broken.json</text>
+<title id="title">TurnKnot · What survived the shorter history?</title>
+<defs></defs>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#201732" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M545 54 C650 54 612 215 722 215 S816 54 926 54" fill="none" stroke="#201732" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M545 54 C650 54 612 215 722 215 S816 54 926 54" fill="none" stroke="#A298E8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="545" cy="54" r="8" fill="#201732" stroke="#A298E8" stroke-width="3" opacity="1"/>
+<circle cx="926" cy="54" r="8" fill="#A298E8" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M545 140 C622 140 725 14 787 62 C858 117 740 223 926 223" fill="none" stroke="#201732" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M545 140 C622 140 725 14 787 62 C858 117 740 223 926 223" fill="none" stroke="#72E2C8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="545" cy="140" r="8" fill="#201732" stroke="#72E2C8" stroke-width="3" opacity="1"/>
+<circle cx="926" cy="223" r="8" fill="#72E2C8" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M545 226 C694 226 613 52 715 52 S802 139 926 139" fill="none" stroke="#201732" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M545 226 C694 226 613 52 715 52 S802 139 926 139" fill="none" stroke="#FFBB8D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="545" cy="226" r="8" fill="#201732" stroke="#FFBB8D" stroke-width="3" opacity="1"/>
+<circle cx="926" cy="139" r="8" fill="#FFBB8D" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="705" y="117" width="116" height="44" rx="6" fill="#2D2247" stroke="#C5B1E8" stroke-width="1" opacity="1"/>
+<text x="763" y="144" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="16" font-weight="450" letter-spacing="0" fill="#F7F1FF" xml:space="preserve" style="white-space:pre;">call_test</text>
+<circle cx="612" cy="113" r="9" fill="#201732" stroke="#FFA299" stroke-width="2" opacity="1"/>
+<path d="M608 109l8 8m0-8-8 8" fill="none" stroke="#FFA299" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<g transform="translate(39 27) scale(0.92)" color="#DEB7FF" fill="none" stroke="#DEB7FF" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9C-3 20 13 30 16 16S34 14 24 23C13 34 2 19 13 12S32 20 24 23"/></g>
+<text x="82" y="48" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="15" font-weight="650" letter-spacing="1" fill="#DEB7FF" xml:space="preserve" style="white-space:pre;">CONTEXT AUDIT</text>
+<text x="38" y="128" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="55" font-weight="680" letter-spacing="-1.6" fill="#F7F1FF" xml:space="preserve" style="white-space:pre;">TurnKnot</text>
+<text x="41" y="171" text-anchor="start" font-family="Georgia,Times New Roman,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="23" font-weight="400" letter-spacing="0" fill="#D9CBEA" xml:space="preserve" style="white-space:pre;">What survived the shorter history?</text>
+<path d="M42 212L78 212" fill="none" stroke="#DEB7FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="42" y="248" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="15" font-weight="500" letter-spacing="0" fill="#D9CBEA" xml:space="preserve" style="white-space:pre;">Missing pins</text>
+<text x="272" y="248" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="17" font-weight="600" letter-spacing="0" fill="#DEB7FF" xml:space="preserve" style="white-space:pre;">2</text>
 </svg>

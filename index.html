@@ -1,36 +1,109 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>TurnKnot — context regression lab</title>
+<title>TurnKnot — Conversation Integrity Audit</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="core.js"></script><script defer src="demo.js"></script><script defer src="app.js"></script></head>
+<script defer src="core.js"></script>
+<script defer src="demo.js"></script>
+<script defer src="app.js"></script>
+</head>
 <body>
-<header><div class="shell brandbar"><div class="brand"><span class="mark">TK</span> TurnKnot<span class="version">v0.1</span></div><span class="local"><i></i> Local-only · No API calls</span></div></header>
+<header>
+  <div class="shell brandbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">TK</span>
+      <span class="brand-name">TurnKnot</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-scope">CONTEXT AUDIT</span>
+      <span class="version">v0.1</span>
+    </div>
+    <span class="local"><i></i> Local-only · No API calls</span>
+  </div>
+</header>
 <main class="shell">
-<section class="hero"><div class="eyebrow">CONTEXT ENGINEERING / REGRESSION LAB</div><h1>What did your agent<br><em>forget?</em></h1><p>Compare a conversation before and after context compaction. Catch lost instructions, broken tool-call pairs and altered evidence before the next model request.</p></section>
-<div class="toolbar">
-<button class="primary" id="run">Run audit <span>→</span></button>
-<button id="broken">Load broken demo</button><button id="safe">Load passing demo</button>
-<label class="button" for="file">Open bundle JSON</label><input id="file" type="file" accept=".json,application/json" hidden>
-<button id="download" disabled>Export findings</button>
-</div>
-<label class="policy"><input id="protectAll" type="checkbox"> Require every baseline tool pair
-<span>Fail if any completed call or its result is removed or changed.</span></label>
-<div id="error" class="error" role="alert" hidden></div>
-<section id="result" aria-live="polite">
-<div class="status" id="status"></div>
-<div class="stats" id="stats"></div>
-<div class="grid">
-<section class="card"><h2>Protected instructions <span id="pinCount"></span></h2><div id="pins"></div></section>
-<section class="card"><h2>Tool continuity <span id="issueCount"></span></h2><div id="issues"></div></section>
-<section class="card wide"><h2>Tool evidence <span>Exact identity, content comparison</span></h2><div id="pairs"></div></section>
-<section class="card wide"><h2>Message changes <span>Exact matching, not semantic similarity</span></h2><div id="diff"></div></section>
-</div></section>
-<details class="card editor" open><summary>Input bundle <span>JSON · edit and run again</span></summary><div class="editor-tools">
-<label class="button" for="beforeFile">Load before JSON</label><input id="beforeFile" type="file" accept=".json,application/json" hidden>
-<label class="button" for="afterFile">Load after JSON</label><input id="afterFile" type="file" accept=".json,application/json" hidden>
-<label for="format">Format</label><select id="format"><option value="openai">OpenAI Chat</option><option value="anthropic">Anthropic Messages</option></select>
-</div><div class="pin-tools"><label for="pinRole">Protect text</label><select id="pinRole"><option>system</option><option>developer</option><option>user</option><option>assistant</option></select><input id="pinText" placeholder="Exact phrase to preserve" maxlength="2000"><button id="addPin">Add pin</button></div><label for="bundle" class="sr-only">Context bundle JSON</label><textarea id="bundle" spellcheck="false"></textarea><p class="fine">Supports synchronous OpenAI Chat Completions and Anthropic Messages client-side tool calls. Counts use canonical JSON bytes, not tokens. Audit checks structure and declared literal contracts, not truth or equivalent model behavior.</p></details>
-</main><footer class="shell">TurnKnot · Zero-Clause BSD · No account · No external requests · Export contains call IDs and labels: review before sharing.</footer>
-</body></html>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">CONTEXT AUDIT · CONVERSATION INTEGRITY</div>
+      <h1>What did your agent <em>forget?</em></h1>
+      <p>Compare a conversation before and after context compaction. Trace lost instructions, broken tool-call pairs and altered evidence before the next model turn.</p>
+    </div>
+  </section>
+
+  <section class="control-deck" aria-label="Audit controls">
+    <div class="toolbar">
+      <button class="primary" id="run">Run audit <span>→</span></button>
+      <div class="demo-group">
+        <button id="broken">Load broken demo</button>
+        <button id="safe">Load passing demo</button>
+      </div>
+      <label class="button" for="file">Open bundle JSON</label>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <button class="export-btn" id="download" disabled>Export findings</button>
+    </div>
+    <label class="policy">
+      <input id="protectAll" type="checkbox">
+      <strong>Require every baseline tool pair</strong>
+      <span>Fail if any completed call or its result is removed or changed.</span>
+    </label>
+  </section>
+
+  <div id="error" class="error" role="alert" hidden></div>
+
+  <section id="result" aria-live="polite">
+    <div class="status" id="status"></div>
+    <div class="stats" id="stats"></div>
+    <div class="grid">
+      <section class="card">
+        <h2>Protected instructions <span id="pinCount"></span></h2>
+        <div id="pins"></div>
+      </section>
+      <section class="card">
+        <h2>Tool continuity <span id="issueCount"></span></h2>
+        <div id="issues"></div>
+      </section>
+      <section class="card wide">
+        <h2>Tool evidence <span>Exact identity, content comparison</span></h2>
+        <div id="pairs"></div>
+      </section>
+      <section class="card wide">
+        <h2>Message changes <span>Exact matching, not semantic similarity</span></h2>
+        <div id="diff"></div>
+      </section>
+    </div>
+  </section>
+
+  <details class="card editor" open>
+    <summary>Input bundle <span>JSON · edit and run again</span></summary>
+    <div class="editor-tools">
+      <label class="button" for="beforeFile">Load before JSON</label>
+      <input id="beforeFile" type="file" accept=".json,application/json" hidden>
+      <label class="button" for="afterFile">Load after JSON</label>
+      <input id="afterFile" type="file" accept=".json,application/json" hidden>
+      <label for="format">Format</label>
+      <select id="format">
+        <option value="openai">OpenAI Chat</option>
+        <option value="anthropic">Anthropic Messages</option>
+      </select>
+    </div>
+    <div class="pin-tools">
+      <label for="pinRole">Protect text</label>
+      <select id="pinRole">
+        <option>system</option>
+        <option>developer</option>
+        <option>user</option>
+        <option>assistant</option>
+      </select>
+      <input id="pinText" placeholder="Exact phrase to preserve" maxlength="2000">
+      <button id="addPin">Add pin</button>
+    </div>
+    <label for="bundle" class="sr-only">Context bundle JSON</label>
+    <textarea id="bundle" spellcheck="false"></textarea>
+    <p class="fine">Supports synchronous OpenAI Chat Completions and Anthropic Messages client-side tool calls. Counts use canonical JSON bytes, not tokens. Audit checks structure and declared literal contracts, not truth or equivalent model behavior.</p>
+  </details>
+</main>
+<footer class="shell">TurnKnot · Zero-Clause BSD · No account · No external requests · Export contains call IDs and labels: review before sharing.</footer>
+</body>
+</html>
