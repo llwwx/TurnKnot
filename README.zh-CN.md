@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="TurnKnot · 检查对话压缩后保留了哪些指令和证据。" width="960">
+<img src="assets/banner.zh-CN.svg" alt="TurnKnot · 检查对话压缩后保留了哪些指令和证据。" width="730">
 
 **检查对话压缩后保留了哪些指令和证据。**
 
@@ -11,6 +11,10 @@
 [使用场景](#使用场景) · [快速开始](#快速开始) · [工作原理](#工作原理) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
+
+**1 分钟上手** · 压缩智能体对话前，检查后续仍需使用的工具证据。[下载并解压](https://github.com/llwwx/TurnKnot/archive/refs/heads/main.zip)，打开 [index.html](index.html)，点击 **Load passing demo**。[七条消息缩为五条](examples/safe.json)，`call_test` 仍然完整。勾选 **Require every baseline tool pair**，即可发现已删除的 `call_read` 调用对。
+
+判定依据为指定文字和工具证据，不能据此推断模型行为。
 
 ## 使用场景
 
@@ -57,6 +61,16 @@ console.log(report.pass, report.protectedCalls);
 if (!report.pass) process.exitCode = 1;
 ```
 
+### 保护全部工具证据
+
+当调用 ID 在运行时生成，可启用更严格的选项。下面的命令会把 `call_read` 标记为 `removed_or_broken`，并按设计返回 1。去掉该选项，同一输入返回 0。
+
+```sh
+node bin/turnknot.cjs --protect-all examples/safe.json
+```
+
+在输入中设置 `"protectAllCalls": true`，浏览器、库和命令行会采用同一规则。在显式名单之外，所有原本完整的调用和结果对都会受到保护。名单中的 ID 若在原历史中不存在，检查仍会失败。允许压缩后新增有效调用。100 个 ID 的上限仅针对显式名单。
+
 ## 输入与输出
 
 ```json
@@ -98,7 +112,7 @@ if (!report.pass) process.exitCode = 1;
 
 ## 开发验证
 
-[CI](.github/workflows/ci.yml) 在 Linux、Windows 与 macOS 上使用 Node.js 22 和 24 运行 [Node 测试](tests/core.test.cjs)，并打包项目，在检出目录之外的临时目录离线安装 tarball，通过 npm 生成的命令验证通过、失败、帮助与文件缺失四种情况。在干净的检出目录运行以下命令。
+[CI](.github/workflows/ci.yml) 在 Linux、Windows 与 macOS 上使用 Node.js 22 和 24 运行 [Node 测试](tests/core.test.cjs)，并打包项目，在检出目录之外的临时目录离线安装 tarball，通过 npm 生成的命令验证通过、失败、全部保护、帮助与文件缺失五种情况。在干净的检出目录运行以下命令。
 
 ```sh
 npm test

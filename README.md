@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="TurnKnot · Check what survived conversation compaction." width="960">
+<img src="assets/banner.svg" alt="TurnKnot · Check what survived conversation compaction." width="730">
 
 **Check what survived conversation compaction.**
 
@@ -11,6 +11,10 @@
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
+
+**One-minute demo** · Before compacting an agent conversation, check whether the evidence you need survives. [Extract the ZIP](https://github.com/llwwx/TurnKnot/archive/refs/heads/main.zip), open [index.html](index.html) and click **Load passing demo**. [Seven messages become five](examples/safe.json) and `call_test` stays intact. Tick **Require every baseline tool pair** to expose the missing `call_read` pair.
+
+The verdict checks declared text and tool evidence. It cannot predict model behavior.
 
 ## Why it helps
 
@@ -57,6 +61,16 @@ console.log(report.pass, report.protectedCalls);
 if (!report.pass) process.exitCode = 1;
 ```
 
+### Preserve all tool evidence
+
+Use the stricter option when call IDs are generated at run time. This command reports `call_read` as `removed_or_broken` and intentionally exits 1. Without the flag the same input exits 0.
+
+```sh
+node bin/turnknot.cjs --protect-all examples/safe.json
+```
+
+Set `"protectAllCalls": true` in the bundle for the same policy in the browser, library and CLI. This adds every complete baseline pair to the explicit list. IDs missing from the baseline still fail. New valid calls in the compacted history are allowed. The 100-ID limit applies to the explicit list only.
+
 ## Input and output
 
 ```json
@@ -98,7 +112,7 @@ Related tools · [agent-transcript](https://github.com/A5omics/agent-transcript)
 
 ## Development
 
-[CI](.github/workflows/ci.yml) runs [Node tests](tests/core.test.cjs) on Linux, Windows and macOS with Node.js 22 and 24. It packs the project, installs the tarball offline in a temporary directory outside the checkout, and checks the npm-generated CLI against the passing, failing, help and missing-file cases. Run these commands in a fresh checkout.
+[CI](.github/workflows/ci.yml) runs [Node tests](tests/core.test.cjs) on Linux, Windows and macOS with Node.js 22 and 24. It packs the project, installs the tarball offline in a temporary directory outside the checkout, and checks the npm-generated CLI against the passing, failing, all-pairs, help and missing-file cases. Run these commands in a fresh checkout.
 
 ```sh
 npm test

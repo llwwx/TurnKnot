@@ -251,3 +251,62 @@ test("CLI help, missing arguments, unreadable inputs and malformed JSON", () => 
     fs.rmdirSync(dir);
   }
 });
+
+test("guard every baseline pair while preserving the default selective gate", () => {
+  const data = fixture("safe"),
+    snapshot = structuredClone(data);
+  assert.equal(audit(data).pass, true);
+  const strict = audit({ ...data, protectAllCalls: true });
+  assert.equal(strict.pass, false);
+  assert.deepEqual(strict.protectedCalls, [
+    { id: "call_test", status: "retained" },
+    { id: "call_read", status: "removed_or_broken" },
+  ]);
+  assert.deepEqual(data, snapshot);
+  assert.deepEqual(audit({ ...data, protectAllCalls: false }), audit(data));
+  assert.doesNotMatch(JSON.stringify(strict), /quoted newline|Preserve the existing/);
+});
+test("automatic coverage includes large batches and cannot hide a missing explicit ID", () => {
+  const rows = Array.from({ length: 120 }, (_, i) => [call(String(i)), result(String(i))]).flat();
+  const data = bundle(rows, rows, { protectAllCalls: true });
+  const r = audit(data);
+  assert.equal(r.pass, true);
+  assert.equal(r.protectedCalls.length, 120);
+  const missing = audit({ ...data, protectCalls: ["absent", "0"] });
+  assert.equal(missing.protectedCalls.length, 121);
+  assert.equal(missing.protectedCalls[0].status, "not_in_baseline");
+  assert.equal(missing.pass, false);
+  for (const bad of [0, null, 1, "false", {}])
+    assert.throws(() => audit({ ...data, protectAllCalls: bad }), /boolean/);
+  assert.throws(() => audit({ ...data, protectCalls: Array(1) }));
+});
+test("Anthropic tool evidence is protected without listing IDs in advance", () => {
+  const before = [
+    {
+      role: "assistant",
+      content: [{ type: "tool_use", id: "read", name: "fetch", input: { i: 1 } }],
+    },
+    { role: "user", content: [{ type: "tool_result", tool_use_id: "read", content: "value" }] },
+  ];
+  const after = structuredClone(before);
+  after[1].content[0].content = "modified";
+  const data = { format: "anthropic", before, after };
+  assert.equal(audit(data).pass, true);
+  const guarded = audit({ ...data, protectAllCalls: true });
+  assert.equal(guarded.pass, false);
+  assert.equal(guarded.protectedCalls[0].status, "changed");
+  assert.equal(audit({ ...data, before: [], protectAllCalls: true }).pass, true);
+});
+test("installed flag changes the evidence requirement without editing the bundle", () => {
+  const exec = (...args) =>
+    spawnSync(process.execPath, [path.join(root, "bin/turnknot.cjs"), ...args], {
+      encoding: "utf8",
+    });
+  const file = path.join(root, "examples/safe.json");
+  const strict = exec("--protect-all", file);
+  assert.equal(strict.status, 1);
+  assert.deepEqual(JSON.parse(strict.stdout), audit({ ...fixture("safe"), protectAllCalls: true }));
+  assert.equal(exec(file).status, 0);
+  assert.equal(exec("--protect-all").status, 2);
+  assert.equal(exec("--protect-all", "--protect-all", file).status, 2);
+});

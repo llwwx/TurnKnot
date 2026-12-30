@@ -266,7 +266,7 @@
       protectedIds.length > 100
     )
       throw new Error("Up to 100 pins and 100 protected calls");
-    const pinRows = pins.map((pin, i) => {
+    const pinRows = Array.from(pins, (pin, i) => {
       if (
         !obj(pin) ||
         !nonempty(pin.text) ||
@@ -302,7 +302,13 @@
         after: y ? [y.call.location, y.result.location] : null,
       };
     });
-    const protectedRows = protectedIds.map((id, i) => {
+    // Full coverage is opt-in. Explicit IDs are still checked, even if
+    // the baseline lacks a valid pair for them. Never mutate the caller's list.
+    const protectAll = bundle.protectAllCalls;
+    if (protectAll !== undefined && typeof protectAll !== "boolean")
+      throw new Error("protectAllCalls must be a boolean");
+    const required = protectAll ? [...new Set([...protectedIds, ...b.pairs.keys()])] : protectedIds;
+    const protectedRows = Array.from(required, (id, i) => {
       if (!nonempty(id)) throw new Error("Invalid protected call " + i);
       const x = b.pairs.get(id),
         y = a.pairs.get(id);

@@ -52,6 +52,11 @@ try {
     assert.equal(report.pass, pass);
     assert.deepEqual(report, expected);
   }
+  const guarded = runNpm(["run", "--silent", "smoke", "--", "--protect-all", "safe.json"], consumer, 1);
+  assert.deepEqual(JSON.parse(guarded.stdout).protectedCalls, [
+    { id: "call_test", status: "retained" },
+    { id: "call_read", status: "removed_or_broken" },
+  ]);
   const help = runNpm(["run", "--silent", "smoke", "--", "--help"], consumer);
   assert.match(help.stdout, /Usage: turnknot/);
   const missing = runNpm(["run", "--silent", "smoke", "--", "missing.json"],

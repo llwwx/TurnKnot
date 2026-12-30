@@ -14,6 +14,14 @@ with sync_playwright() as p:
     assert 'PASS' in page.locator('#status').inner_text()
     with page.expect_download() as info: page.get_by_role('button',name='Export findings').click()
     assert json.loads(Path(info.value.path()).read_text())['pass'] is True
+    page.locator('#protectAll').check()
+    assert 'FAIL' in page.locator('#status').inner_text()
+    assert json.loads(page.locator('#bundle').input_value())['protectAllCalls'] is True
+    with page.expect_download() as info: page.locator('#download').click()
+    result=json.loads(Path(info.value.path()).read_text())
+    assert result['protectedCalls'][-1]=={'id':'call_read','status':'removed_or_broken'}
+    page.locator('#protectAll').uncheck()
+    assert 'PASS' in page.locator('#status').inner_text()
     page.locator('#bundle').fill('bad json')
     assert page.locator('#result').is_hidden()
     page.get_by_role('button',name='Run audit').click()
